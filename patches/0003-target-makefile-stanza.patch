@@ -1,0 +1,14 @@
+diff --git a/Makefile b/Makefile
+index c111122..5122450 100644
+--- a/Makefile
++++ b/Makefile
+@@ -9,6 +9,9 @@ endif
+ ifeq ($(TARGET),dm3q-S918BXXSAFZF5)
+ APP_TARGET_CFLAGS := -DSLIDE_STACK_WRITER=1
+ endif
++ifeq ($(TARGET),dm3q-S918U1UES8FZG1)
++APP_TARGET_CFLAGS := -DSLIDE_STACK_WRITER=1
++endif
+ ifeq ($(TARGET),gts9u-X916BXXS6EZG3)
+ APP_TARGET_CFLAGS := -DSLIDE_STACK_WRITER=1
+ endif

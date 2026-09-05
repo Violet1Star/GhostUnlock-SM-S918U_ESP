@@ -1,0 +1,229 @@
+{
+  "kernel_version": "5.15.189",
+  "generator": "target_generator/generate_target.py",
+  "values": {
+    "KIMAGE_TEXT_BASE": {
+      "value": "ffffffc008000000",
+      "provenance": "kallsyms:_text",
+      "status": "extracted"
+    },
+    "P0_PAGE_OFFSET": {
+      "value": "ffffff8000000000",
+      "provenance": "config:ARM64_VA_BITS (page_offset = -1 << va_bits)",
+      "status": "extracted"
+    },
+    "KERNELSNITCH_IDENTITY_START": {
+      "value": "ffffff8000000000",
+      "provenance": "config:ARM64_VA_BITS (page_offset = -1 << va_bits)",
+      "status": "extracted"
+    },
+    "KERNELSNITCH_IDENTITY_END": {
+      "value": "ffffff9000000000",
+      "provenance": "config:ARM64_VA_BITS (direct map = 1 << (va_bits-3))",
+      "status": "extracted"
+    },
+    "DIRECT_MAP_BASE": {
+      "value": "ffffff8000000000",
+      "provenance": "config:ARM64_VA_BITS (page_offset = -1 << va_bits)",
+      "status": "extracted"
+    },
+    "DIRECT_MAP_END": {
+      "value": "ffffff9000000000",
+      "provenance": "config:ARM64_VA_BITS (direct map = 1 << (va_bits-3))",
+      "status": "extracted"
+    },
+    "ASHMEM_MISC_FOPS_OFF": {
+      "value": "02bfcf28",
+      "provenance": "kallsyms:ashmem_misc + offsetof(miscdevice,fops) resolved by scanning Image storage for the ashmem_fops pointer",
+      "status": "extracted"
+    },
+    "ASHMEM_FOPS_OFF": {
+      "value": "0200db38",
+      "provenance": "kallsyms:ashmem_fops",
+      "status": "extracted"
+    },
+    "ASHMEM_IOCTL_OFF": {
+      "value": "0114c6dc",
+      "provenance": "kallsyms:ashmem_ioctl",
+      "status": "extracted"
+    },
+    "ASHMEM_COMPAT_IOCTL_OFF": {
+      "value": "0114cd38",
+      "provenance": "kallsyms:compat_ashmem_ioctl",
+      "status": "extracted"
+    },
+    "ASHMEM_MMAP_OFF": {
+      "value": "0114cd90",
+      "provenance": "kallsyms:ashmem_mmap",
+      "status": "extracted"
+    },
+    "ASHMEM_OPEN_OFF": {
+      "value": "0114d070",
+      "provenance": "kallsyms:ashmem_open",
+      "status": "extracted"
+    },
+    "ASHMEM_RELEASE_OFF": {
+      "value": "0114d108",
+      "provenance": "kallsyms:ashmem_release",
+      "status": "extracted"
+    },
+    "ASHMEM_SHOW_FDINFO_OFF": {
+      "value": "0114d224",
+      "provenance": "kallsyms:ashmem_show_fdinfo",
+      "status": "extracted"
+    },
+    "CONFIGFS_READ_ITER_OFF": {
+      "value": "005d7420",
+      "provenance": "kallsyms:configfs_read_file",
+      "status": "extracted"
+    },
+    "CONFIGFS_BIN_WRITE_ITER_OFF": {
+      "value": "005d7e48",
+      "provenance": "kallsyms:configfs_write_bin_file",
+      "status": "extracted"
+    },
+    "COPY_SPLICE_READ_OFF": {
+      "value": "00528198",
+      "provenance": "kallsyms:generic_file_splice_read",
+      "status": "extracted"
+    },
+    "NOOP_LLSEEK_OFF": {
+      "value": "004bbd34",
+      "provenance": "kallsyms:noop_llseek",
+      "status": "extracted"
+    },
+    "INIT_TASK_OFF": {
+      "value": "02c05080",
+      "provenance": "kallsyms:init_task",
+      "status": "extracted"
+    },
+    "ROOT_TASK_GROUP_OFF": {
+      "value": "02cb9ac0",
+      "provenance": "kallsyms:root_task_group",
+      "status": "extracted"
+    },
+    "SELINUX_ENFORCING_OFF": {
+      "value": "02d8e5c0",
+      "provenance": "kallsyms:selinux_state",
+      "status": "extracted"
+    },
+    "KMALLOC_CACHES_OFF": {
+      "value": "02064af8",
+      "provenance": "kallsyms:kmalloc_caches",
+      "status": "extracted"
+    },
+    "ANON_PIPE_BUF_OPS_OFF": {
+      "value": "01e7fae0",
+      "provenance": "kallsyms:anon_pipe_buf_ops",
+      "status": "extracted"
+    },
+    "CALL_USERMODEHELPER_EXEC_WORK_OFF": {
+      "value": "001045d0",
+      "provenance": "kallsyms:call_usermodehelper_exec_work",
+      "status": "extracted"
+    },
+    "SYSTEM_UNBOUND_WQ_OFF": {
+      "value": "02a90800",
+      "provenance": "kallsyms:system_unbound_wq",
+      "status": "extracted"
+    },
+    "SLIDE_NFULNL_LOGGER_OFF": {
+      "value": "02a91e48",
+      "provenance": "kallsyms:nfulnl_logger",
+      "status": "extracted"
+    },
+    "SLIDE_LOGGERS_0_1_OFF": {
+      "value": "02a91d78",
+      "provenance": "kallsyms:loggers + ptr_size",
+      "status": "extracted"
+    },
+    "SLIDE_RANDOM_BOOT_ID_DATA_OFF": {
+      "value": "02bba9c8",
+      "provenance": "kallsyms:random_table + offset of &sysctl_bootid pointer resolved by scanning Image storage",
+      "status": "extracted"
+    },
+    "SLIDE_SYSCTL_BOOTID_OFF": {
+      "value": "02e6c0b1",
+      "provenance": "kallsyms:sysctl_bootid",
+      "status": "extracted"
+    },
+    "SLIDE_INIT_TASK_OFF": {
+      "value": "#define SLIDE_INIT_TASK_OFF            INIT_TASK_OFF",
+      "provenance": "alias of INIT_TASK_OFF",
+      "status": "extracted"
+    },
+    "SLIDE_ROOT_TASK_GROUP_OFF": {
+      "value": "#define SLIDE_ROOT_TASK_GROUP_OFF      ROOT_TASK_GROUP_OFF",
+      "provenance": "alias of ROOT_TASK_GROUP_OFF",
+      "status": "extracted"
+    },
+    "SLIDE_TRACEFS_WORKER_CALLER_OFF": {
+      "value": [
+        "0010db44",
+        120
+      ],
+      "provenance": "disasm:worker_thread, return address of first bl schedule/__schedule",
+      "status": "extracted"
+    },
+    "SLIDE_TRACEFS_EVENT_ID": {
+      "value": "108",
+      "provenance": "disasm:register_trace_event base id + index of event_sched_blocked_reason in __start_ftrace_events array",
+      "status": "extracted"
+    },
+    "ASHMEM_IOCTL_JT_OFF": {
+      "value": "0114c6dc",
+      "provenance": "kallsyms:ashmem_ioctl .cfi_jt entry (raw addr if no CFI)",
+      "status": "extracted"
+    },
+    "ASHMEM_COMPAT_IOCTL_JT_OFF": {
+      "value": "0114cd38",
+      "provenance": "kallsyms:compat_ashmem_ioctl .cfi_jt entry (raw addr if no CFI)",
+      "status": "extracted"
+    },
+    "ASHMEM_MMAP_JT_OFF": {
+      "value": "0114cd90",
+      "provenance": "kallsyms:ashmem_mmap .cfi_jt entry (raw addr if no CFI)",
+      "status": "extracted"
+    },
+    "ASHMEM_OPEN_JT_OFF": {
+      "value": "0114d070",
+      "provenance": "kallsyms:ashmem_open .cfi_jt entry (raw addr if no CFI)",
+      "status": "extracted"
+    },
+    "ASHMEM_RELEASE_JT_OFF": {
+      "value": "0114d108",
+      "provenance": "kallsyms:ashmem_release .cfi_jt entry (raw addr if no CFI)",
+      "status": "extracted"
+    },
+    "ASHMEM_SHOW_FDINFO_JT_OFF": {
+      "value": "0114d224",
+      "provenance": "kallsyms:ashmem_show_fdinfo .cfi_jt entry (raw addr if no CFI)",
+      "status": "extracted"
+    },
+    "ASHMEM_LLSEEK_JT_OFF": {
+      "value": "0114c53c",
+      "provenance": "kallsyms:ashmem_llseek .cfi_jt entry (raw addr if no CFI)",
+      "status": "extracted"
+    },
+    "CONFIGFS_READ_FILE_JT_OFF": {
+      "value": "005d7420",
+      "provenance": "kallsyms:configfs_read_file .cfi_jt entry (raw addr if no CFI)",
+      "status": "extracted"
+    },
+    "CONFIGFS_WRITE_BIN_FILE_JT_OFF": {
+      "value": "005d7e48",
+      "provenance": "kallsyms:configfs_write_bin_file .cfi_jt entry (raw addr if no CFI)",
+      "status": "extracted"
+    },
+    "NOOP_LLSEEK_JT_OFF": {
+      "value": "004bbd34",
+      "provenance": "kallsyms:noop_llseek .cfi_jt entry (raw addr if no CFI)",
+      "status": "extracted"
+    },
+    "CALL_USERMODEHELPER_EXEC_WORK_JT_OFF": {
+      "value": "001045d0",
+      "provenance": "kallsyms:call_usermodehelper_exec_work .cfi_jt entry (raw addr if no CFI)",
+      "status": "extracted"
+    }
+  }
+}

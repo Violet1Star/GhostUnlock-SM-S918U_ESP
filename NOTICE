@@ -1,0 +1,39 @@
+GhostUnlock-SM-S918U
+Copyright 2026 rgnv
+
+This repository contains a port of GhostLock (CVE-2026-43499) for the
+Samsung Galaxy S23 Ultra SM-S918U1 (dm3q), firmware S918U1UES8FZG1.
+
+This product includes software developed as part of the following projects,
+licensed under the Apache License, Version 2.0:
+
+- Root My Galaxy Payloads — https://github.com/BuSung-dev/Root-My-Galaxy-Payloads
+  (exploit engine source, porting methodology and the hardware-proven
+  dm2q-S916BXXSAFZG1 / dm3q-S918BXXSAFZF5 reference profiles; the prebuilt
+  payloads in prebuilt/ are compiled from that source plus the deltas in
+  patches/)
+- CyberMeowfia — https://github.com/NebuSec/CyberMeowfia
+  (upstream GhostLock / CVE-2026-43499 research and exploit source)
+- GhostLock / ghostlock-app — https://github.com/YuKongA/ghostlock-app
+  (related independent implementation of the same CVE)
+
+Kernel offsets, P0 fingerprint tables and BTF-derived layouts in target/
+and evidence/ were derived from an independently obtained firmware image;
+offsets, constants and fingerprints are not copyrightable facts, but they
+are published here under the same Apache-2.0 terms for convenience.
+
+This repository intentionally contains no Samsung firmware, no
+KernelSU-licensed (GPL) code — the KernelSU kernel module is late-loaded at
+runtime from artifacts obtained separately — and no device-unique data.
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not
+use these files except in compliance with the License. You may obtain a copy
+of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+License for the specific language governing permissions and limitations
+under the License.

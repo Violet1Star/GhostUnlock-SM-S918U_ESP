@@ -1,0 +1,134 @@
+diff --git a/src/root.c b/src/root.c
+index b560428..9a9e747 100644
+--- a/src/root.c
++++ b/src/root.c
+@@ -416,44 +416,93 @@ static int install_workqueue_umh_root(int fd) {
+     }
+   }
+ 
+-  if (!root_read64(fd, worklist, &list_next) ||
+-      !root_read64(fd, worklist + sizeof(uint64_t), &list_prev) ||
+-      list_next != worklist || list_prev != worklist) {
+-    pr_error("root umh worklist changed before queue next=%016llx prev=%016llx\n",
+-             (unsigned long long)list_next,
+-             (unsigned long long)list_prev);
+-    goto cleanup;
+-  }
++  int inflight_write = 0;
++  int active_write = 0;
++  int refcnt_write = 0;
++  int list_prev_write = 0;
++  int list_next_write = 0;
++  int publish_attempts = 0;
++  for (; publish_attempts < 8 && !published; publish_attempts++) {
++    if (publish_attempts > 0) {
++      /* A real system_unbound work item raced the previous attempt.  Roll
++       * back its partial state before retrying (PR #231 fix).  If the
++       * rollback cannot complete, abort instead of double-incrementing. */
++      int rollback_ok = 1;
++      if (list_prev_changed) {
++        rollback_ok &= root_restore64(
++            fd, worklist + sizeof(uint64_t), fake_entry, list_prev);
++        list_prev_changed = 0;
++      }
++      if (refcnt_changed) {
++        rollback_ok &= root_restore32(
++            fd, pwq + PWQ_REFCNT_OFF, refcnt + 1, refcnt);
++        refcnt_changed = 0;
++      }
++      if (active_changed) {
++        rollback_ok &= root_restore32(
++            fd, pwq + PWQ_NR_ACTIVE_OFF, nr_active + 1, nr_active);
++        active_changed = 0;
++      }
++      if (inflight_changed) {
++        rollback_ok &= root_restore32(
++            fd, inflight_addr, nr_inflight + 1, nr_inflight);
++        inflight_changed = 0;
++      }
++      if (!rollback_ok) {
++        pr_error("root umh publish retry rollback failed attempt=%d\n",
++                 publish_attempts + 1);
++        goto cleanup;
++      }
++      pr_info("root umh publish retry attempt=%d\n", publish_attempts + 1);
++      usleep(20000);
++    }
+ 
+-  inflight_changed = 1;
+-  int inflight_write = root_write32_exact(
+-      fd, inflight_addr, nr_inflight + 1);
+-  active_changed = 1;
+-  int active_write = inflight_write && root_write32_exact(
+-      fd, pwq + PWQ_NR_ACTIVE_OFF, nr_active + 1);
+-  refcnt_changed = 1;
+-  int refcnt_write = active_write && root_write32_exact(
+-      fd, pwq + PWQ_REFCNT_OFF, refcnt + 1);
+-  list_prev_changed = 1;
+-  int list_prev_write = refcnt_write && root_write64_exact(
+-      fd, worklist + sizeof(uint64_t), fake_entry);
+-  if (!list_prev_write ||
+-      !root_read64(fd, worklist, &list_next) || list_next != worklist) {
+-    pr_error("root umh prepublish write failed counters=%d/%d/%d prev=%d next=%016llx\n",
+-             inflight_write, active_write, refcnt_write, list_prev_write,
+-             (unsigned long long)list_next);
+-    goto cleanup;
+-  }
++    if (!root_read64(fd, worklist, &list_next) ||
++        !root_read64(fd, worklist + sizeof(uint64_t), &list_prev) ||
++        list_next != worklist || list_prev != worklist) {
++      pr_info("root umh worklist busy attempt=%d next=%016llx prev=%016llx\n",
++              publish_attempts + 1,
++              (unsigned long long)list_next,
++              (unsigned long long)list_prev);
++      continue;
++    }
+ 
+-  int list_next_write = root_write64(fd, worklist, fake_entry);
+-  uint64_t published_next = 0;
+-  if (list_next_write ||
+-      (root_read64(fd, worklist, &published_next) &&
+-       published_next == fake_entry)) {
+-    published = 1;
+-  } else {
+-    pr_error("root umh publish failed ret=%d next=%016llx\n",
+-             list_next_write, (unsigned long long)published_next);
++    inflight_changed = 1;
++    inflight_write = root_write32_exact(
++        fd, inflight_addr, nr_inflight + 1);
++    active_changed = 1;
++    active_write = inflight_write && root_write32_exact(
++        fd, pwq + PWQ_NR_ACTIVE_OFF, nr_active + 1);
++    refcnt_changed = 1;
++    refcnt_write = active_write && root_write32_exact(
++        fd, pwq + PWQ_REFCNT_OFF, refcnt + 1);
++    list_prev_changed = 1;
++    list_prev_write = refcnt_write && root_write64_exact(
++        fd, worklist + sizeof(uint64_t), fake_entry);
++    if (!list_prev_write ||
++        !root_read64(fd, worklist, &list_next) || list_next != worklist) {
++      pr_info("root umh prepublish write failed attempt=%d "
++              "counters=%d/%d/%d prev=%d next=%016llx\n",
++              publish_attempts + 1,
++              inflight_write, active_write, refcnt_write, list_prev_write,
++              (unsigned long long)list_next);
++      continue;
++    }
++
++    list_next_write = root_write64(fd, worklist, fake_entry);
++    uint64_t published_next = 0;
++    if (list_next_write ||
++        (root_read64(fd, worklist, &published_next) &&
++         published_next == fake_entry)) {
++      published = 1;
++    } else {
++      pr_info("root umh publish failed attempt=%d ret=%d next=%016llx\n",
++              publish_attempts + 1, list_next_write,
++              (unsigned long long)published_next);
++    }
++  }
++  if (!published) {
++    pr_error("root umh publish failed after %d attempts\n", publish_attempts);
+     goto cleanup;
+   }
+   pr_info("root umh queued wq=%016zx pwq=%016zx pool=%016zx "
